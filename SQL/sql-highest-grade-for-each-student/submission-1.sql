@@ -1,0 +1,2 @@
+-- Write your query below
+SELECT DISTINCT student_id, FIRST_VALUE(exam_id) OVER(PARTITION BY student_id ORDER BY score DESC, exam_id) AS exam_id, FIRST_VALUE(score) OVER(PARTITION BY student_id ORDER BY score DESC) AS score FROM exam_results ORDER BY student_id

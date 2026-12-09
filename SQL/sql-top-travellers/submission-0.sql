@@ -1,0 +1,2 @@
+-- Write your query below
+SELECT C.name, C.travelled_distance FROM (SELECT A.id AS user_id, A.name, CASE WHEN SUM(B.distance) IS NOT NULL THEN SUM(B.distance) ELSE 0 END AS travelled_distance FROM users A LEFT JOIN rides B ON B.user_id = A.id GROUP BY A.id) C ORDER BY C.travelled_distance DESC, C.name
